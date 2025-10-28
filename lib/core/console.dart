@@ -1,33 +1,33 @@
 import 'dart:convert';
 import 'dart:io';
 
-String readConsole() => stdin.readLineSync(encoding: utf8) ?? "";
+String lerConsole() => stdin.readLineSync(encoding: utf8) ?? "";
 
-String readConsoleWithMessage(String message) {
-  print(message);
-  return readConsole();
+String lerConsoleComMensagem(String mensagem) {
+  print(mensagem);
+  return lerConsole();
 }
 
-double readDoubleInConsole() {
-  var value = readConsole();
-  return double.tryParse(value) ?? 0;
+double lerDoubleNoConsole() {
+  var valor = lerConsole();
+  return double.tryParse(valor) ?? 0;
 }
 
-int readIntInConsole() {
-  var value = readConsole();
-  return int.tryParse(value) ?? 0;
+int lerIntNoConsole() {
+  var valor = lerConsole();
+  return int.tryParse(valor) ?? 0;
 }
 
-double readDoubleInConsoleWithMessage(String message) {
-  print(message);
-  return readDoubleInConsole();
+double lerDoubleNoConsoleComMensagem(String mensagem) {
+  print(mensagem);
+  return lerDoubleNoConsole();
 }
 
-int readIntInConsoleWithMessage(String message) {
-  print(message);
-  return readIntInConsole();
+int lerIntNoConsoleComMensagem(String mensagem) {
+  print(mensagem);
+  return lerIntNoConsole();
 }
 
-void clearConsole() {
+void limparConsole() {
   print("\x1B[2J\x1B[0;0H");
 }

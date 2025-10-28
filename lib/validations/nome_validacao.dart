@@ -1,4 +1,4 @@
-String? validateName(String? name) {
+String? validacaoNome(String? name) {
   if (name == null || name.isEmpty) {
     return 'Nome não pode ser vazio.';
   }

@@ -1,47 +1,50 @@
 import 'package:tcc/core/console.dart';
-import 'package:tcc/cuidapet_app_client.dart';
-import 'package:tcc/cuidapet_app_empoyer.dart';
-import 'package:tcc/validations/name_validator.dart';
+import 'package:tcc/cuidapet_app_cliente.dart';
+import 'package:tcc/cuidapet_app_funcionario.dart';
+import 'package:tcc/validations/nome_validacao.dart';
 
 void runApp() {
-  bool toGoOut = true;
-  while (toGoOut) {
-    print('Sejam bem-vindos a loja Cuidapet!');
-
-    String? name;
+  bool sair = true;
+  while (sair) {
+    String? nome;
     do {
-      var input = readConsoleWithMessage('Por favor, informe seu nome:');
-      var validation = validateName(input);
-      if (validation != null) {
-        clearConsole();
-        print(validation);
-        name = null;
+      var entrada = lerConsoleComMensagem('Por favor, informe seu nome:');
+      var validacao = validacaoNome(entrada);
+      if (validacao != null) {
+        limparConsole();
+        print(validacao);
+        nome = null;
       } else {
-        name = input;
+        nome = entrada;
       }
-    } while (name == null || name.isEmpty);
+    } while (nome == null || nome.isEmpty);
 
     print('');
 
-    if (name.toLowerCase() == 'cuidapetrestrito') {
-      runAppEmpoyer();
+    if (nome.toLowerCase() == 'cuidapetrestrito') {
+      appFuncionario();
       print('');
       print('-----------------------------------------');
       print('');
-      String inputExit = readConsoleWithMessage(
-        'Deseja continar com outra ordem de serviço? (s/n)',
+      String entradaParaSaida = lerConsoleComMensagem(
+        'Deseja continuar com outra ordem de serviço? ("s" para sim)\n'
+        'E digite novamente o usuário para validação.\n'
+        'OBS: Ao digitar qualquer outra letra diferente de "s", você sairá automaticamente do aplicativo.',
       );
-      toGoOut = inputExit.toLowerCase() == 's';
-      clearConsole();
+
+      sair = entradaParaSaida.toLowerCase() == 's';
+      limparConsole();
     } else {
-      runAppClient(name);
+      appCliente(clienteNome: nome);
       print('');
       print('-----------------------------------------');
       print('');
-      String inputExit = readConsoleWithMessage(
-        'Deseja continar como outro cliente? (s/n)',
+      String entradaParaSaida = lerConsoleComMensagem(
+        'Deseja continuar como outro cliente? ("s" para sim)\n'
+        'OBS: Ao digitar qualquer outra letra diferente de "s", você sairá automaticamente do aplicativo.',
       );
-      toGoOut = inputExit.toLowerCase() == 's';
+
+      sair = entradaParaSaida.toLowerCase() == 's';
     }
   }
 }
